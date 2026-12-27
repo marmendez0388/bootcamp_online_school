@@ -13,7 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    :root {
+    :root 
+    {
       --navy: #101b3d;
       --navy-2: #172653;
       --blue: #4263eb;
@@ -23,17 +24,78 @@
       --soft: #f5f7fc;
       --line: #e8ecf4;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: "DM Sans", sans-serif; color: var(--ink); background: #fff; }
-    h1,h2,h3,h4,h5,.navbar-brand { font-family: "Manrope", sans-serif; }
-    .topbar { background: var(--navy); color: #dbe4ff; font-size: .86rem; }
-    .navbar { background: rgba(255,255,255,.96); backdrop-filter: blur(14px); box-shadow: 0 4px 24px rgba(16,27,61,.06); }
-    .navbar-brand { font-weight: 800; letter-spacing: -.5px; color: var(--navy); }
-    .brand-mark { width: 82px; height: 62px; object-fit: contain; margin-right: 3px; }
-    .nav-link { color: #46516b; font-weight: 600; font-size: .94rem; }
-    .nav-link:hover,.nav-link.active { color: var(--blue); }
-    .btn-primary { --bs-btn-bg: var(--blue); --bs-btn-border-color: var(--blue); --bs-btn-hover-bg: #304fd0; --bs-btn-hover-border-color: #304fd0; border-radius: 10px; padding: .75rem 1.25rem; font-weight: 700; }
+
+    * {
+      box-sizing: border-box; 
+     }
+
+    html 
+    { 
+    scroll-behavior: smooth;
+    }
+
+    body
+    { 
+    font-family: "DM Sans", sans-serif; 
+    color: var(--ink); 
+    background: #fff; 
+   }
+
+    h1,h2,h3,h4,h5,.navbar-brand 
+    { 
+      font-family: "Manrope", sans-serif; 
+    }
+
+    .topbar 
+    { 
+      background: var(--navy);
+      color: #dbe4ff;
+      font-size: .86rem; 
+    }
+    
+    .navbar
+    { 
+      background: rgba(206, 206, 206, 0.96);
+      backdrop-filter: blur(14px); 
+      box-shadow: 0 4px 24px rgba(16,27,61,.06);
+    }
+
+    .navbar-brand
+    { 
+      font-weight: 800;
+      letter-spacing: -.5px;
+      color: var(--navy);
+    }
+
+    .brand-mark
+    { 
+      width: 82px; height: 62px;
+       object-fit: contain;
+        margin-right: 10px; 
+      }
+
+    .nav-link 
+    { color: #46516b;
+       font-weight: 600;
+        font-size: .94rem; 
+      }
+
+    .nav-link:hover,.nav-link.active 
+    { 
+      color: var(--blue);
+     }
+
+    .btn-primary 
+    { 
+      --bs-btn-bg: var(--blue);
+       --bs-btn-border-color: var(--blue); 
+       --bs-btn-hover-bg: #304fd0; 
+       --bs-btn-hover-border-color: #304fd0; 
+       border-radius: 10px; 
+       padding: .75rem 1.25rem; 
+       font-weight: 700;
+       }
+
     .btn-outline-primary { --bs-btn-color: var(--blue); --bs-btn-border-color: #cbd5ff; --bs-btn-hover-bg: var(--blue); --bs-btn-hover-border-color: var(--blue); border-radius: 10px; padding: .75rem 1.25rem; font-weight: 700; }
     .hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(circle at 85% 15%, rgba(39,194,209,.28), transparent 28%), linear-gradient(120deg,#101b3d 0%,#172653 62%,#263c78 100%); padding: 92px 0 105px; }
     .hero:after { content:""; position:absolute; width:480px; height:480px; border:1px solid rgba(255,255,255,.1); border-radius:50%; right:-120px; bottom:-300px; box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02); }
@@ -110,7 +172,8 @@
   <div class="topbar py-2 d-none d-md-block">
     <div class="container d-flex justify-content-between">
       <span><i class="bi bi-mortarboard me-2"></i>Formación práctica para tu futuro digital</span>
-      <span><i class="bi bi-envelope me-2"></i>marmendez513@gmail.com <span class="mx-3">|</span><i class="bi bi-telephone me-2"></i>+1 829-977-0388</span>
+      <span><i class="bi bi-envelope me-2"></i>marmendez513@gmail.com <span class="mx-3">|</span>
+      <i class="bi bi-telephone me-2"></i>+1 829-977-0388</span>
     </div>
   </div>
 
@@ -193,28 +256,40 @@
           <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Programación y desarrollo web">
           <div class="course-body">
           <span class="course-tag">Desarrollo web</span>
-          <h3>Programación y desarrollo web</h3><p>Aprende a diseñar y desarrollar sitios web desde cero con tecnologías actuales y proyectos prácticos.</p><div class="course-meta"><span><i class="bi bi-camera-video me-1"></i>Virtual</span><span><i class="bi bi-bar-chart me-1"></i>Desde cero</span></div><a class="course-link" href="aula_programacion_desarrollo_web.html">Ver programa <i class="bi bi-arrow-right"></i></a></div></article>
+          <h3>Programación y desarrollo web</h3>
+          <p>Aprende a diseñar y desarrollar sitios web desde cero con tecnologías actuales y proyectos prácticos.</p>
+          <div class="course-meta">
+            <span>
+              <i class="bi bi-camera-video me-1">
+              </i>Virtual</span>
+              <span><i class="bi bi-bar-chart me-1"></i>Desde cero</span>
+            </div>
+          <a class="course-link btn btn-primary text-light fs-5 mx-3"
+           href="aula_programacion_desarrollo_web.html">Ver Curso <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </article>
         </div>
         <div class="col-sm-6 col-lg-4 course-item" data-course="html html5 estructura web">
-          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="HTML5" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80'"><div class="course-body"><span class="course-tag">Desarrollo web</span><h3>HTML5</h3><p>Construye la estructura de páginas web, incorpora contenido, imágenes, enlaces y formularios.</p><div class="course-meta"><span><i class="bi bi-camera-video me-1"></i>Virtual</span><span><i class="bi bi-bar-chart me-1"></i>Básico</span></div><a class="course-link" href="Curso De HTML.html">Ver programa <i class="bi bi-arrow-right"></i></a></div></article>
+          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="HTML5" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80'"><div class="course-body"><span class="course-tag">Desarrollo web</span><h3>HTML5</h3><p>Construye la estructura de páginas web, incorpora contenido, imágenes, enlaces y formularios.</p><div class="course-meta"><span><i class="bi bi-camera-video me-1"></i>Virtual</span><span><i class="bi bi-bar-chart me-1"></i>Básico</span></div><a class="course-link btn btn-primary text-light fs-5 mx-3 " href="Curso De HTML.html">Ver Curso <i class="bi bi-arrow-right"></i></a></div></article>
         </div>
         <div class="col-sm-6 col-lg-4 course-item" data-course="css css3 diseño estilos">
-          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80" alt="CSS3"><div class="course-body"><span class="course-tag">Diseño web</span><h3>CSS3</h3><p>Domina colores, tipografías, espacios, animaciones y diseños adaptables a todos los dispositivos.</p><div class="course-meta"><span><i class="bi bi-camera-video me-1"></i>Virtual</span><span><i class="bi bi-bar-chart me-1"></i>Básico</span></div><a class="course-link" href="Curso De CSS.html">Ver programa <i class="bi bi-arrow-right"></i></a></div></article>
+          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80" alt="CSS3"><div class="course-body"><span class="course-tag">Diseño web</span><h3>CSS3</h3><p>Domina colores, tipografías, espacios, animaciones y diseños adaptables a todos los dispositivos.</p><div class="course-meta"><span><i class="bi bi-camera-video me-1"></i>Virtual</span><span><i class="bi bi-bar-chart me-1"></i>Básico</span></div><a class="course-link btn btn-primary text-light fs-5 mx-3 " href="Curso De CSS.html">Ver Curso <i class="bi bi-arrow-right"></i></a></div></article>
         </div>
         <div class="col-sm-6 col-lg-4 course-item" data-course="javascript programación dinamico">
-          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80" alt="JavaScript"><div class="course-body"><span class="course-tag">Programación</span><h3>JavaScript</h3><p>Crea experiencias web interactivas, valida formularios y desarrolla funcionalidades dinámicas.</p><div class="course-meta"><span><i class="bi bi-camera-video me-1"></i>Virtual</span><span><i class="bi bi-bar-chart me-1"></i>Intermedio</span></div><a class="course-link" href="Curso De Javascript.html">Ver programa <i class="bi bi-arrow-right"></i></a></div></article>
+          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80" alt="JavaScript"><div class="course-body"><span class="course-tag">Programación</span><h3>JavaScript</h3><p>Crea experiencias web interactivas, valida formularios y desarrolla funcionalidades dinámicas.</p><div class="course-meta"><span><i class="bi bi-camera-video me-1"></i>Virtual</span><span><i class="bi bi-bar-chart me-1"></i>Intermedio</span></div><a class="course-link btn btn-primary text-light fs-5 mx-3" href="Curso De Javascript.html">Ver Curso <i class="bi bi-arrow-right"></i></a></div></article>
         </div>
         <div class="col-sm-6 col-lg-4 course-item" data-course="ofimatica excel word powerpoint oficina">
-          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Paquetes de oficina" onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80'"><div class="course-body"><span class="course-tag">Productividad</span><h3>Paquetes de oficina</h3><p>Mejora tu productividad con herramientas esenciales para documentos, hojas de cálculo y presentaciones.</p><div class="course-meta"><span><i class="bi bi-laptop me-1"></i>Digital</span><span><i class="bi bi-bar-chart me-1"></i>Todos los niveles</span></div><a class="course-link" href="Manejo de paquete de oficina.html">Ver programa <i class="bi bi-arrow-right"></i></a></div></article>
+          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Paquetes de oficina" onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80'"><div class="course-body"><span class="course-tag">Productividad</span><h3>Paquetes de oficina</h3><p>Mejora tu productividad con herramientas esenciales para documentos, hojas de cálculo y presentaciones.</p><div class="course-meta"><span><i class="bi bi-laptop me-1"></i>Digital</span><span><i class="bi bi-bar-chart me-1"></i>Todos los niveles</span></div><a class="course-link btn btn-primary text-light fs-5 mx-3" href="Manejo de paquete de oficina.html">Ver Curso <i class="bi bi-arrow-right"></i></a></div></article>
         </div>
         <div class="col-sm-6 col-lg-4 course-item" data-course="bootstrap framework desarrollo web">
-          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Bootstrap 5"><div class="course-body"><span class="course-tag">Framework</span><h3>Bootstrap 5</h3><p>Diseña sitios modernos y responsivos utilizando componentes y un sistema de diseño eficiente.</p><div class="course-meta"><span><i class="bi bi-camera-video me-1"></i>Virtual</span><span><i class="bi bi-bar-chart me-1"></i>Intermedio</span></div><a class="course-link" href="Curso de Bootstrap.html">Ver programa <i class="bi bi-arrow-right"></i></a></div></article>
+          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Bootstrap 5"><div class="course-body"><span class="course-tag">Framework</span><h3>Bootstrap 5</h3><p>Diseña sitios modernos y responsivos utilizando componentes y un sistema de diseño eficiente.</p><div class="course-meta"><span><i class="bi bi-camera-video me-1"></i>Virtual</span><span><i class="bi bi-bar-chart me-1"></i>Intermedio</span></div><a class="course-link btn btn-primary text-light fs-5 mx-3" href="Curso de Bootstrap.html">Ver Curso <i class="bi bi-arrow-right"></i></a></div></article>
         </div>
         <div class="col-sm-6 col-lg-4 course-item" data-course="ingles idiomas comunicación">
-          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" alt="Inglés" onerror="this.src='https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80'"><div class="course-body"><span class="course-tag">Idiomas</span><h3>Inglés</h3><p>Fortalece tu comprensión, pronunciación, lectura y escritura para comunicarte con confianza.</p><div class="course-meta"><span><i class="bi bi-globe me-1"></i>Online</span><span><i class="bi bi-bar-chart me-1"></i>Por niveles</span></div><a class="course-link" href="#">Consultar disponibilidad <i class="bi bi-arrow-right"></i></a></div></article>
+          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" alt="Inglés" onerror="this.src='https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80'"><div class="course-body"><span class="course-tag">Idiomas</span><h3>Inglés</h3><p>Fortalece tu comprensión, pronunciación, lectura y escritura para comunicarte con confianza.</p><div class="course-meta"><span><i class="bi bi-globe me-1"></i>Online</span><span><i class="bi bi-bar-chart me-1"></i>Por niveles</span></div><a class="course-link btn btn-primary text-light fs-5 mx-3" href="#">Consultar disponibilidad <i class="bi bi-arrow-right"></i></a></div></article>
         </div>
         <div class="col-sm-6 col-lg-4 course-item" data-course="c sharp c# programación software videojuegos">
-          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="C sharp"><div class="course-body"><span class="course-tag">Próximamente</span><h3>C#</h3><p>Conoce los fundamentos de un lenguaje utilizado en aplicaciones, software y videojuegos.</p><div class="course-meta"><span><i class="bi bi-calendar-event me-1"></i>Próxima apertura</span></div><a class="course-link" href="https://wa.me/18299770388" target="_blank" rel="noopener">Solicitar información <i class="bi bi-arrow-right"></i></a></div></article>
+          <article class="course-card"><img class="course-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="C sharp"><div class="course-body"><span class="course-tag">Próximamente</span><h3>C#</h3><p>Conoce los fundamentos de un lenguaje utilizado en aplicaciones, software y videojuegos.</p><div class="course-meta"><span><i class="bi bi-calendar-event me-1"></i>Próxima apertura</span></div><a class="course-link btn btn-primary text-light fs-5 mx-3" href="https://wa.me/18299770388" target="_blank" rel="noopener">Solicitar información <i class="bi bi-arrow-right"></i></a></div></article>
         </div>
       </div>
       <p id="noCourses" class="text-center text-secondary mt-4 d-none">No encontramos cursos que coincidan con tu búsqueda.</p>
@@ -306,15 +381,25 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-5">
-          <a class="navbar-brand text-white d-inline-flex align-items-center mb-3" href="#inicio"><img src="logo2.png" class="brand-mark" alt="">BOOTCAMP ONLINE SCHOOL</a>
+          <a class="navbar-brand text-white d-inline-flex align-items-center mb-3" href="#inicio"><img src="BOS LOGO.png" class="brand-mark" alt="">BOOTCAMP ONLINE SCHOOL</a>
           <p class="text-white-50" style="max-width:390px">Formación práctica para desarrollar habilidades tecnológicas y avanzar hacia nuevas oportunidades profesionales.</p>
           <div class="social mt-3"><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a></div>
         </div>
         <div class="col-6 col-lg-3"><h3 class="footer-title h6">Explora</h3><ul class="list-unstyled lh-lg"><li><a href="#inicio">Inicio</a></li><li><a href="#cursos">Cursos</a></li><li><a href="#beneficios">Beneficios</a></li><li><a href="#nosotros">Nosotros</a></li></ul></div>
-        <div class="col-6 col-lg-4"><h3 class="footer-title h6">Contáctanos</h3><p class="mb-2"><i class="bi bi-geo-alt me-2 text-info"></i>Sección Río Boyá / Km 12, Monte Plata</p><p class="mb-2"><i class="bi bi-telephone me-2 text-info"></i><a href="tel:+18299770388">+1 829-977-0388</a></p><p><i class="bi bi-envelope me-2 text-info"></i><a href="mailto:marmendez513@gmail.com">marmendez513@gmail.com</a></p></div>
+        <div class="col-6 col-lg-4">
+      <h3 class="footer-title h6">Contáctanos</h3>
+      <p class="mb-2"><i class="bi bi-geo-alt me-2 text-info"></i>Sección Río Boyá / Km 12, Monte Plata</p>
+      <p class="mb-2"><i class="bi bi-telephone me-2 text-info"></i>
+      <a href="tel:+18299770388">+1 829-977-0388</a></p>
+      <p><i class="bi bi-envelope me-2 text-info"></i>
+      <a href="mailto:marmendez513@gmail.com">marmendez513@gmail.com</a></p>
+      </div>
       </div>
       <hr class="border-secondary my-4">
-      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 text-white-50 small"><span>© <span id="year"></span> Bootcamp Online School. Derechos reservados.</span><span>Hecho por Wanhi! Technology · Versión 2.0</span></div>
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 text-white-50 small">
+      <span>© <span id="year"></span> Bootcamp Online School. Derechos reservados.</span>
+      <span><img src="wanhiLogo.png" width="50" alt=""> Hecho por Wanhi! Technology · Versión 2.0</span>
+    </div>
     </div>
   </footer>
 
