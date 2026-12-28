@@ -74,28 +74,136 @@ footer{color:#aebed4}footer .container{font-size:.82rem}
    También acepta https://youtu.be/XXXXXXXXXXX
 */
 const courseModules=[
-{title:"Módulo 1: Fundamentos de la web",description:"Conoce cómo funciona Internet y cómo se construye una página web.",lessons:[
-{title:"¿Qué es Internet y cómo funciona la web?",youtubeUrl:"https://www.youtube.com/embed/VGXxn6AqmtM?si=g00qj7W7Zi4gnft0"},{title:"¿Qué es un sitio web y cómo funciona?",youtubeUrl:""},{title:"Herramientas para comenzar a programar",youtubeUrl:""}]},
-{title:"Módulo 2: HTML5 - Estructura web",description:"Aprende a organizar el contenido de tus páginas con HTML5.",lessons:[
-{title:"Introducción a HTML5",youtubeUrl:""},{title:"Estructura básica de un documento HTML",youtubeUrl:""},{title:"Etiquetas, textos, enlaces e imágenes",youtubeUrl:""}]},
-{title:"Módulo 3: CSS3 - Diseño y estilos",description:"Dale diseño, color y personalidad a tus páginas web.",lessons:[
-{title:"Introducción a CSS3",youtubeUrl:""},{title:"Selectores, colores, fuentes y medidas",youtubeUrl:""},{title:"Modelo de caja y diseño adaptable",youtubeUrl:""}]},
-{title:"Módulo 4: JavaScript - Interactividad",description:"Agrega comportamiento e interacción a tus proyectos.",lessons:[
-{title:"Introducción a JavaScript",youtubeUrl:""},{title:"Variables, funciones y condicionales",youtubeUrl:""},{title:"Eventos y manipulación del DOM",youtubeUrl:""}]},
-{title:"Módulo 5: Bootstrap 5 y proyecto final",description:"Construye interfaces responsivas y aplica lo aprendido.",lessons:[
-{title:"Introducción a Bootstrap 5",youtubeUrl:""},{title:"Componentes y sistema de cuadrícula",youtubeUrl:""},{title:"Creación de un proyecto web final",youtubeUrl:""}]}
+{title:"Módulo 1: Fundamentos de la web"
+,description:"Conoce cómo funciona Internet y cómo se construye una página web."
+,lessons:[
+{title:"¿Qué es Internet y cómo funciona la web?"
+,youtubeUrl:"https://www.youtube.com/embed/VGXxn6AqmtM?si=g00qj7W7Zi4gnft0"}
+,{title:"¿Qué es un sitio web y cómo funciona?",youtubeUrl:""}
+,{title:"Herramientas para comenzar a programar",youtubeUrl:""}]},
+{title:"Módulo 2: HTML5 - Estructura web"
+,description:"Aprende a organizar el contenido de tus páginas con HTML5.",lessons:[
+{title:"Introducción a HTML5",youtubeUrl:""}
+,{title:"Estructura básica de un documento HTML",youtubeUrl:""}
+,{title:"Etiquetas, textos, enlaces e imágenes",youtubeUrl:""}]},
+{title:"Módulo 3: CSS3 - Diseño y estilos"
+,description:"Dale diseño, color y personalidad a tus páginas web.",lessons:[
+{title:"Introducción a CSS3",youtubeUrl:""}
+,{title:"Selectores, colores, fuentes y medidas",youtubeUrl:""}
+,{title:"Modelo de caja y diseño adaptable",youtubeUrl:""}]},
+{title:"Módulo 4: JavaScript - Interactividad"
+,description:"Agrega comportamiento e interacción a tus proyectos.",lessons:[
+{title:"Introducción a JavaScript",youtubeUrl:""}
+,{title:"Variables, funciones y condicionales",youtubeUrl:""}
+,{title:"Eventos y manipulación del DOM",youtubeUrl:""}]},
+{title:"Módulo 5: Bootstrap 5 y proyecto final"
+,description:"Construye interfaces responsivas y aplica lo aprendido.",lessons:[
+{title:"Introducción a Bootstrap 5",youtubeUrl:""}
+,{title:"Componentes y sistema de cuadrícula",youtubeUrl:""}
+,{title:"Creación de un proyecto web final",youtubeUrl:""}]}
 ];
-const lessons=[];courseModules.forEach((m,mi)=>m.lessons.forEach((l,li)=>lessons.push({...l,moduleIndex:mi,lessonIndex:li,index:lessons.length,moduleTitle:m.title})));
+const lessons=[];courseModules.forEach(
+(m,mi)=>m.lessons.forEach((l,li)=>lessons.push(
+{...l,moduleIndex:mi,lessonIndex:li,index:lessons.length,moduleTitle:m.title})));
 let current=0;const completed=new Set();
-function ytId(url){if(!url)return"";try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.split("/").filter(Boolean)[0]||"";if(u.hostname.includes("youtube.com")){if(u.searchParams.get("v"))return u.searchParams.get("v");const p=u.pathname.split("/").filter(Boolean),i=p.findIndex(x=>["embed","shorts","live"].includes(x));if(i>=0)return p[i+1]||""}}catch(e){}return""}
-function renderModules(){document.getElementById("modulesList").innerHTML=courseModules.map((m,mi)=>`<div class="module-card"><button class="module-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#module${mi}" aria-expanded="${mi===0}"><span><b class="d-block small">${m.title}</b><small class="text-secondary">${m.lessons.length} lecciones</small></span><i class="bi bi-chevron-down text-secondary"></i></button><div class="collapse ${mi===0?"show":""}" id="module${mi}"><div class="module-body"><p class="small text-secondary">${m.description}</p><div class="d-grid gap-2">${m.lessons.map((l,li)=>{const x=lessons.find(v=>v.moduleIndex===mi&&v.lessonIndex===li);return `<button class="lesson-item ${x.index===current?"active":""}" data-lesson="${x.index}"><span class="lesson-number">${String(li+1).padStart(2,"0")}</span><span class="flex-grow-1"><span class="lesson-title">${l.title}</span><small>${ytId(l.youtubeUrl)?"Video disponible":"Video por agregar"}</small></span><span>${completed.has(x.index)?'<i class="bi bi-check-circle-fill text-success"></i>':'<i class="bi bi-play-circle text-secondary"></i>'}</span></button>`}).join("")}</div></div></div></div>`).join("");document.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>selectLesson(+b.dataset.lesson)))}
-function renderGallery(filter=""){const found=lessons.filter(l=>(l.title+" "+l.moduleTitle).toLowerCase().includes(filter.toLowerCase()));document.getElementById("gallery").innerHTML=found.map(l=>{const id=ytId(l.youtubeUrl);return `<div class="col-sm-6 col-xl-4"><article class="tile" tabindex="0" role="button" data-gallery="${l.index}"><div class="thumb">${id?`<img src="https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt="" loading="lazy">`:""}<i class="bi bi-play-fill"></i></div><div class="tile-body"><div class="text-primary fw-bold small mb-1">MÓDULO ${l.moduleIndex+1}</div><div class="tile-title">${l.title}</div><div class="muted mt-1"><i class="bi bi-youtube me-1"></i>${id?"Video disponible":"Enlace pendiente"}</div></div></article></div>`}).join("");document.getElementById("noResults").classList.toggle("d-none",found.length>0);document.querySelectorAll("[data-gallery]").forEach(t=>{const go=()=>selectLesson(+t.dataset.gallery);t.addEventListener("click",go);t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})}
-function selectLesson(i){if(i<0||i>=lessons.length)return;current=i;const l=lessons[i],id=ytId(l.youtubeUrl);document.getElementById("currentTitle").textContent=l.title;document.getElementById("currentMeta").textContent=`${l.moduleTitle} · Lección ${l.lessonIndex+1}`;document.getElementById("currentDescription").textContent="Reproduce la clase y practica lo aprendido.";document.getElementById("player").innerHTML=id?`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0" title="Video de ${l.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<div class="video-empty"><div class="play-icon"><i class="bi bi-youtube"></i></div><h3 class="h5 fw-bold">${l.title}</h3><p class="small mb-2" style="color:#aebed4">Esta lección está preparada, pero todavía no tiene un enlace de YouTube.</p><span class="badge text-bg-primary">Enlace pendiente</span></div>`;renderModules()}
-function updateProgress(){const p=Math.round(completed.size/lessons.length*100);document.getElementById("progressBar").style.width=p+"%";document.getElementById("progressLabel").textContent=p+"% completado";document.getElementById("completedCount").textContent=`${completed.size} de ${lessons.length} lecciones completadas`}
-function markCurrentCompleted(){completed.has(current)?completed.delete(current):completed.add(current);updateProgress();renderModules()}
-document.getElementById("prevBtn").onclick=()=>selectLesson(current-1);document.getElementById("nextBtn").onclick=()=>selectLesson(current+1);document.getElementById("lessonSearch").addEventListener("input",e=>renderGallery(e.target.value));
-document.getElementById("currentTitle").addEventListener("dblclick",markCurrentCompleted);document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="c"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName))markCurrentCompleted()});
-document.getElementById("statModules").textContent=courseModules.length;document.getElementById("statLessons").textContent=lessons.length;document.getElementById("moduleCount").textContent=courseModules.length+" módulos";document.getElementById("year").textContent=new Date().getFullYear();renderModules();renderGallery();selectLesson(0);updateProgress();
+function ytId(url){if(!url)return"";try{const u=new URL(url);
+if(u.hostname.includes("youtu.be"))return u.pathname.split("/").filter(Boolean)[0]||"";
+if(u.hostname.includes("youtube.com"))
+{
+if(u.searchParams.get("v"))return u.searchParams.get("v");
+const p=u.pathname.split("/").filter(Boolean),i=p.findIndex(x=>["embed","shorts","live"].includes(x));
+if(i>=0)return p[i+1]||""}}catch(e){}return""
+}
+function renderModules()
+{
+document.getElementById("modulesList").innerHTML=courseModules.map(
+(m,mi)=>`<div class="module-card">
+<button class="module-toggle" type="button"
+data-bs-toggle="collapse" data-bs-target="#module${mi}"
+aria-expanded="${mi===0}">
+<span><b class="d-block small">${m.title}</b>
+<small class="text-secondary">${m.lessons.length} lecciones</small>
+</span><i class="bi bi-chevron-down text-secondary"></i></button>
+<div class="collapse ${mi===0?"show":""}" id="module${mi}">
+<div class="module-body"><p class="small text-secondary">${m.description}</p>
+<div class="d-grid gap-2">${m.lessons.map((l,li)=>{const x=lessons.find
+(v=>v.moduleIndex===mi&&v.lessonIndex===li);
+return `<button class="lesson-item ${x.index===current?"active":""}" data-lesson="${x.index}">
+<span class="lesson-number">${String(li+1).padStart(2,"0")}</span>
+<span class="flex-grow-1"><span class="lesson-title">${l.title}</span>
+<small>${ytId(l.youtubeUrl)?"Video disponible":"Video por agregar"}</small>
+</span>
+<span>${completed.has(x.index)?'<i class="bi bi-check-circle-fill text-success"></i>':'<i class="bi bi-play-circle text-secondary"></i>'}
+</span>
+</button>`}).join("")}</div></div></div></div>`).join("");
+document.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener
+("click",()=>selectLesson(+b.dataset.lesson)))
+}
+function renderGallery(filter="")
+{
+const found=lessons.filter(l=>(l.title+" "+l.moduleTitle).toLowerCase().includes(filter.toLowerCase()));
+document.getElementById("gallery").innerHTML=found.map(l=>{const id=ytId(l.youtubeUrl);
+return `<div class="col-sm-6 col-xl-4"><article class="tile" tabindex="0" role="button" data-gallery="${l.index}">
+<div class="thumb">${id?`<img src="https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt="" loading="lazy">`:""}
+<i class="bi bi-play-fill"></i></div><div class="tile-body">
+<div class="text-primary fw-bold small mb-1">MÓDULO ${l.moduleIndex+1}</div>
+<div class="tile-title">${l.title}</div>
+<div class="muted mt-1"><i class="bi bi-youtube me-1"></i>${id?"Video disponible":"Enlace pendiente"}
+</div></div></article></div>`}).join("");
+document.getElementById("noResults").classList.toggle("d-none",found.length>0);
+document.querySelectorAll("[data-gallery]").forEach(t=>{const go=()=>selectLesson(+t.dataset.gallery);
+t.addEventListener("click",go);t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")
+{e.preventDefault();go()}})})
+}
+
+function selectLesson(i)
+{
+if(i<0||i>=lessons.length)return;current=i;
+const l=lessons[i],id=ytId(l.youtubeUrl);
+document.getElementById("currentTitle").textContent=l.title;
+document.getElementById("currentMeta").textContent=`${l.moduleTitle} · Lección ${l.lessonIndex+1}`;
+document.getElementById("currentDescription").textContent="Reproduce la clase y practica lo aprendido.";
+document.getElementById("player").innerHTML=id?`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0"
+title="Video de ${l.title}" allow="accelerometer; autoplay;
+clipboard-write; encrypted-media; gyroscope; picture-in-picture;
+web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+</iframe>`:`<div class="video-empty">
+<div class="play-icon"><i class="bi bi-youtube"></i></div>
+<h3 class="h5 fw-bold">${l.title}</h3>
+<p class="small mb-2" style="color:#aebed4">Esta lección está preparada,
+    pero todavía no tiene un enlace de YouTube.</p>
+    <span class="badge text-bg-primary">Enlace pendiente</span>
+    </div>`;renderModules()
+}
+
+function updateProgress()
+{
+const p=Math.round(completed.size/lessons.length*100);
+document.getElementById("progressBar").style.width=p+"%";
+document.getElementById("progressLabel").textContent=p+"% completado";
+document.getElementById("completedCount").textContent=`${completed.size} de ${lessons.length} lecciones completadas`
+}
+
+function markCurrentCompleted()
+{
+completed.has(current)?completed.delete(current):completed.add(current);
+updateProgress();renderModules()
+}
+
+document.getElementById("prevBtn").onclick=()=>selectLesson(current-1);
+document.getElementById("nextBtn").onclick=()=>selectLesson(current+1);
+document.getElementById("lessonSearch").addEventListener("input",e=>renderGallery(e.target.value));
+document.getElementById("currentTitle").addEventListener("dblclick",markCurrentCompleted);
+document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="c"&&!
+["INPUT","TEXTAREA"].includes(document.activeElement.tagName))markCurrentCompleted()});
+document.getElementById("statModules").textContent=courseModules.length;
+document.getElementById("statLessons").textContent=lessons.length;
+document.getElementById("moduleCount").textContent=courseModules.length+" módulos";
+document.getElementById("year").textContent=new Date().getFullYear();
+renderModules();
+renderGallery();
+selectLesson(0);
+updateProgress();
 </script>
 </body>
 </html>
